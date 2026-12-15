@@ -51,7 +51,8 @@ def _run_scan(args: argparse.Namespace) -> int:
         for item in outputs:
             print(f"{item['source']}: {len(item['entities'])} entit(ies) in {item['elapsed_ms']:.3f} ms")
             for entity in item["entities"]:
-                print(f"  {entity['type']:<12} {entity['value']}")
+                span = f" [{entity['start']}:{entity['end']}]" if args.spans else ""
+                print(f"  {entity['type']:<12} {entity['value']}{span}")
     return 1 if found else 0
 
 
@@ -92,6 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
     scan = sub.add_parser("scan", help="report PII entities without changing the text")
     scan.add_argument("files", nargs="+")
     scan.add_argument("--json", action="store_true")
+    scan.add_argument("--spans", action="store_true", help="print original start:end offsets")
     scan.set_defaults(func=_run_scan)
 
     redact_cmd = sub.add_parser("redact", help="write a reversible redacted copy")

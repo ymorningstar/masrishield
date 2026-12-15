@@ -46,3 +46,11 @@ def test_redact_json_includes_tokens(tmp_path: Path, capsys) -> None:
 def test_missing_file_returns_two(capsys) -> None:
     assert main(["scan", "does-not-exist.txt"]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_scan_spans_are_original_character_offsets(tmp_path: Path, capsys) -> None:
+    source = tmp_path / "note.txt"
+    source.write_text("x 01012345678 y", encoding="utf-8")
+    assert main(["scan", str(source), "--spans"]) == 1
+    output = capsys.readouterr().out
+    assert "mobile       01012345678 [2:13]" in output
