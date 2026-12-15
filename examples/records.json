@@ -1,0 +1,5 @@
+[
+  {"id": "ticket-1042", "channel": "whatsapp", "text": "موبايل العميل ٠١٠١٢٣٤٥٦٧٨ ورقمه القومي ٢٩٨٠١٠١١٢٣٤٥٦٧"},
+  {"id": "ticket-1043", "channel": "email", "text": "Contact a.hassan@example.com or +20 101 234 5678 about card 4111 1111 1111 1111."},
+  {"id": "ticket-1044", "channel": "web", "text": "IBAN EG801234567890123456789012345 for the refund; no other identifiers."}
+]
