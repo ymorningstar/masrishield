@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+node_modules/
+ts/dist/
+.env
+reports/
+benchmarks/tmp/
+.DS_Store

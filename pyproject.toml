@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "masrishield"
+version = "0.1.0"
+description = "Sub-2ms Arabic/Egyptian PII redaction with Python and TypeScript parity."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Youssif Abdelfattah", email = "ymorningstar@users.noreply.github.com" }]
+requires-python = ">=3.12"
+keywords = ["pii", "egypt", "arabic", "redaction", "privacy", "national-id", "iban"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8", "mypy>=1.13"]
+
+[project.scripts]
+masrishield = "masrishield.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/masrishield"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
