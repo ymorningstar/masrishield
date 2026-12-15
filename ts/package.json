@@ -1,0 +1,19 @@
+{
+  "name": "masrishield",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript mirror of the MasriShield Egyptian PII detector and redactor.",
+  "license": "MIT",
+  "author": "Youssif Abdelfattah <ymorningstar@users.noreply.github.com>",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2",
+    "@types/node": "^24.0.0"
+  }
+}

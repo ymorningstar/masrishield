@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "input": "Call 01012345678 or 01098765432. Card 4111 1111 1111 1111 and email a.hassan@example.com.",
+      "redacted": "Call [[MS-MOB-1]] or [[MS-MOB-2]]. Card [[MS-CARD-1]] and email [[MS-EMAIL-1]].",
+      "entities": [
+        {
+          "type": "mobile",
+          "value": "01012345678",
+          "start": 5,
+          "end": 16
+        },
+        {
+          "type": "mobile",
+          "value": "01098765432",
+          "start": 20,
+          "end": 31
+        },
+        {
+          "type": "card",
+          "value": "4111111111111111",
+          "start": 38,
+          "end": 57
+        },
+        {
+          "type": "email",
+          "value": "a.hassan@example.com",
+          "start": 68,
+          "end": 88
+        }
+      ],
+      "tokens": [
+        {
+          "placeholder": "[[MS-MOB-1]]",
+          "type": "mobile",
+          "original": "01012345678"
+        },
+        {
+          "placeholder": "[[MS-MOB-2]]",
+          "type": "mobile",
+          "original": "01098765432"
+        },
+        {
+          "placeholder": "[[MS-CARD-1]]",
+          "type": "card",
+          "original": "4111 1111 1111 1111"
+        },
+        {
+          "placeholder": "[[MS-EMAIL-1]]",
+          "type": "email",
+          "original": "a.hassan@example.com"
+        }
+      ]
+    },
+    {
+      "input": "رقم البطاقة ٢٩٨٠١٠١١٢٣٤٥٦٧ وواتساب ٠١٠١٢٣٤٥٦٧٨",
+      "redacted": "رقم البطاقة [[MS-NID-1]] وواتساب [[MS-MOB-1]]",
+      "entities": [
+        {
+          "type": "national_id",
+          "value": "29801011234567",
+          "start": 12,
+          "end": 26
+        },
+        {
+          "type": "mobile",
+          "value": "01012345678",
+          "start": 35,
+          "end": 46
+        }
+      ],
+      "tokens": [
+        {
+          "placeholder": "[[MS-NID-1]]",
+          "type": "national_id",
+          "original": "٢٩٨٠١٠١١٢٣٤٥٦٧"
+        },
+        {
+          "placeholder": "[[MS-MOB-1]]",
+          "type": "mobile",
+          "original": "٠١٠١٢٣٤٥٦٧٨"
+        }
+      ]
+    },
+    {
+      "input": "حوّل إلى EG EG801234567890123456789012345 أو SA SA2612345678901234567890 قبل نهاية اليوم.",
+      "redacted": "حوّل إلى EG [[MS-IBAN-1]] أو SA [[MS-IBAN-2]] قبل نهاية اليوم.",
+      "entities": [
+        {
+          "type": "iban",
+          "value": "EG801234567890123456789012345",
+          "start": 12,
+          "end": 41
+        },
+        {
+          "type": "iban",
+          "value": "SA2612345678901234567890",
+          "start": 48,
+          "end": 72
+        }
+      ],
+      "tokens": [
+        {
+          "placeholder": "[[MS-IBAN-1]]",
+          "type": "iban",
+          "original": "EG801234567890123456789012345"
+        },
+        {
+          "placeholder": "[[MS-IBAN-2]]",
+          "type": "iban",
+          "original": "SA2612345678901234567890"
+        }
+      ]
+    },
+    {
+      "input": "Invalid Luhn 4111 1111 1111 1112 and bad ID 29802301234567 should stay untouched.",
+      "redacted": "Invalid Luhn 4111 1111 1111 1112 and bad ID 29802301234567 should stay untouched.",
+      "entities": [],
+      "tokens": []
+    },
+    {
+      "input": "No PII here: 123 and hello@example.org",
+      "redacted": "No PII here: 123 and [[MS-EMAIL-1]]",
+      "entities": [
+        {
+          "type": "email",
+          "value": "hello@example.org",
+          "start": 21,
+          "end": 38
+        }
+      ],
+      "tokens": [
+        {
+          "placeholder": "[[MS-EMAIL-1]]",
+          "type": "email",
+          "original": "hello@example.org"
+        }
+      ]
+    },
+    {
+      "input": "الحساب EG801234567890123456789012345 مع +20 101 234 5678",
+      "redacted": "الحساب [[MS-IBAN-1]] مع [[MS-MOB-1]]",
+      "entities": [
+        {
+          "type": "iban",
+          "value": "EG801234567890123456789012345",
+          "start": 7,
+          "end": 36
+        },
+        {
+          "type": "mobile",
+          "value": "01012345678",
+          "start": 40,
+          "end": 56
+        }
+      ],
+      "tokens": [
+        {
+          "placeholder": "[[MS-IBAN-1]]",
+          "type": "iban",
+          "original": "EG801234567890123456789012345"
+        },
+        {
+          "placeholder": "[[MS-MOB-1]]",
+          "type": "mobile",
+          "original": "+20 101 234 5678"
+        }
+      ]
+    }
+  ]
+}
