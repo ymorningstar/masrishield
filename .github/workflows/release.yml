@@ -44,7 +44,8 @@ jobs:
           & "./$asset" redact examples/messages.txt --tokens tmp-tokens.json --out tmp-redacted.txt
           & "./$asset" restore tmp-redacted.txt --tokens tmp-tokens.json --out tmp-restored.txt
           if (-not (Test-Path tmp-restored.txt)) { throw "restore output missing" }
-          & "./$asset" scan examples/messages.txt --json
+          & "./$asset" scan examples/messages.txt --json | Out-Null
+          if ($LASTEXITCODE -ne 1) { throw "scan should exit 1 when PII is found, got $LASTEXITCODE" }
 
       - name: Create GitHub release
         env:
