@@ -41,7 +41,7 @@ jobs:
           "$hash  $asset" | Out-File -Encoding ascii SHA256SUMS.txt
           Get-Content SHA256SUMS.txt
           & "./$asset" --version
-          & "./$asset" redact examples/messages.txt --tokens tmp-tokens.json --out tmp-redacted.txt
+          & "./$asset" redact examples/messages.txt --tokens tmp-tokens.json --out tmp-redacted.txt 2>$null
           & "./$asset" restore tmp-redacted.txt --tokens tmp-tokens.json --out tmp-restored.txt
           if (-not (Test-Path tmp-restored.txt)) { throw "restore output missing" }
           & "./$asset" scan examples/messages.txt --json | Out-Null
