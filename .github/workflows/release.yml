@@ -40,12 +40,23 @@ jobs:
           $hash = (Get-FileHash $asset -Algorithm SHA256).Hash.ToLower()
           "$hash  $asset" | Out-File -Encoding ascii SHA256SUMS.txt
           Get-Content SHA256SUMS.txt
-          & "./$asset" --version
-          & "./$asset" redact examples/messages.txt --tokens tmp-tokens.json --out tmp-redacted.txt 2>$null
-          & "./$asset" restore tmp-redacted.txt --tokens tmp-tokens.json --out tmp-restored.txt
+          $exe = "$PWD\$asset"
+          $version = Start-Process -FilePath $exe -ArgumentList "--version" -Wait -PassThru
+          if ($version.ExitCode -ne 0) { throw "--version failed" }
+          $redact = Start-Process -FilePath $exe -Wait -PassThru `
+            -ArgumentList @("redact", "examples/messages.txt", "--tokens", "tmp-tokens.json", "--out", "tmp-redacted.txt") `
+            -RedirectStandardError tmp-redact.err
+          if ($redact.ExitCode -ne 0) { throw "redact exited $($redact.ExitCode)" }
+          $restore = Start-Process -FilePath $exe -Wait -PassThru `
+            -ArgumentList @("restore", "tmp-redacted.txt", "--tokens", "tmp-tokens.json", "--out", "tmp-restored.txt")
+          if ($restore.ExitCode -ne 0) { throw "restore exited $($restore.ExitCode)" }
           if (-not (Test-Path tmp-restored.txt)) { throw "restore output missing" }
-          & "./$asset" scan examples/messages.txt --json | Out-Null
-          if ($LASTEXITCODE -ne 1) { throw "scan should exit 1 when PII is found, got $LASTEXITCODE" }
+          $scan = Start-Process -FilePath $exe -Wait -PassThru `
+            -ArgumentList @("scan", "examples/messages.txt", "--json") `
+            -RedirectStandardOutput tmp-scan.json
+          if ($scan.ExitCode -ne 1) { throw "scan should exit 1 when PII is found, got $($scan.ExitCode)" }
+          $parsed = Get-Content tmp-scan.json -Raw | ConvertFrom-Json
+          if ($parsed.found -lt 1) { throw "scan found no PII in the fixture" }
 
       - name: Create GitHub release
         env:
