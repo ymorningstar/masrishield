@@ -103,6 +103,14 @@ docker build -t masrishield .
 docker run --rm -v "$PWD/examples:/app/examples" masrishield scan examples/messages.txt
 ```
 
+**Windows without Python:** tagged builds publish
+`masrishield-<version>-windows-x64.exe` under
+[Releases](https://github.com/ymorningstar/masrishield/releases/latest). It is a
+PyInstaller one-file CLI with the Python runtime embedded; the redactor itself stays in
+the standard library. It is not an installer and it is unsigned, so SmartScreen may warn
+once. The tag workflow redacts and restores the shipped Arabic fixture from the exe before
+publishing. Verify the download against `SHA256SUMS.txt`.
+
 ### CLI surface
 
 ```text

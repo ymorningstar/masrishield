@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "masrishield"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sub-2ms Arabic/Egyptian PII redaction with Python and TypeScript parity."
 readme = "README.md"
 license = { text = "MIT" }
